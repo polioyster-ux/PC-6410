@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{A bound of 9.61 for chromatic roots\\of graphs of maximum degree four}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Preprint --- Partial progress on PC-6410}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every chromatic root of a finite loopless graph of
+maximum degree at most four satisfies $|q-1|<8.60905$, hence $|q|<9.60905<9.61$.
+We track a centred difference of two counts with one forbidden colour.
+An independent neighbourhood gives a sharper estimate of the
+denominator in a deletion identity. An edge within the neighbourhood
+instead gives a saving in the numerator. The proof uses only rational
+inequalities and works on the whole exterior of the shifted disk.
+\end{abstract}
+
+\section{Statement and strategy}
+
+\noindent\textbf{Theorem.}
+Let $G$ be a finite loopless graph of maximum degree at most four.
+If $|q-1|\ge 172181/20000$, then its chromatic polynomial satisfies
+$P_G(q)\ne0$. In particular every root satisfies $|q|<9.60905<9.61$.
+
+\medskip
+Parallel edges can be suppressed, so we consider simple graphs.
+For the degree problem of Sokal \cite[Section 7]{S} and
+Physics Commons \cite{PC}, the theorem gives $C_{\rm opt}(4)\le9.60905$.
+The conjectural upper bound $8$ remains open in this argument.
+For ordinary chromatic polynomials this improves the radius $9.63$
+in Table 1 of Correia \cite{C}. His result also covers real
+antiferromagnetic Potts edge weights. We address only proper
+colourings and do not use his numerical certificates.
+
+Our identities specialise the distinguished-colour field in
+\cite[Section 2]{C}. Correia's pair interaction parameter already
+accounts for edges within a neighbourhood. In his discrete
+normalisation with $d=3$ and three neighbours, for proper colourings
+it equals $1-|E(H[N])|/3$. Our argument pairs two estimates for
+a centred difference and its associated avoidance quantity.
+When $N$ is independent, \eqref{ind} improves the denominator in
+\eqref{move}. Otherwise the enlarged forbidden set contains an edge,
+and \eqref{edge} improves the numerator in the critical case.
+All terminating decimals in this paper are exact.
+
+\section{Counts and deletion}
+
+Fix $w=q-1$, $\lambda=w/q$, with $q\ne0,1$. For a graph $H$ and a set
+$S\subseteq V(H)$ let $U_H(S)$ count proper colourings avoiding colour
+1 on $S$, and let $V_H(S,v)$ count those also giving $v$ colour 1.
+For large positive integers $q$ these are ordinary counts. Both are
+polynomials by inclusion-exclusion over edges. Indeed each component
+of a selected edge set has $q$ choices, or $q-1$ if it meets $S$.
+For $V_H$ the component of $v$ has one choice if it misses $S$ and
+none otherwise. Thus the following identities hold as rational functions.
+
+When $P_H(q)\ne0$ define
+\[
+ A_H(S)=\frac{U_H(S)}{P_H\lambda^{|S|}},\qquad
+ D_H(S,v)=\frac{U_H(S)-qV_H(S,v)}{P_H\lambda^{|S|}} .
+\]
+Equivalently, for the field $Q$ in \cite{C} with all $p_e=1$,
+these are $\lambda^{-|S|}Q_H({\bf1}_S)$ and, for $v\notin S$,
+$\lambda^{-|S|}(Q_H+q\partial_vQ_H)({\bf1}_S)$.
+We have $A_H(\varnothing)=1$, $D_H(\varnothing,v)=0$ and
+$D_H(S,v)=A_H(S)$ if $v\in S$.
+
+For $x\in V(H)$ put $J=H-x$, $N=N_H(x)$ and $m=|N|$.
+Fixing the colour at $x$ gives the polynomial identity
+$P_H=qU_J(N)$, hence when $P_J\ne0$,
+\begin{equation}\label{root}
+ P_H=qP_J\lambda^m A_J(N).
+\end{equation}
+For $x\in S$, let $S'=S\setminus\{x\}$, $k=|S|$,
+$T=S'\cup N$, $i=|S'\cap N|$, $l=k-1+m-i$. Then
+\begin{align}
+ A_H(S)&=A_H(S')+D_H(S',x)/w, \label{add}\\
+ D_H(S,v)&=\lambda^{-1}D_H(S',v)-
+ \frac{\lambda^{-i}}{w}\frac{D_J(T,v)}{A_J(N)}
+ \qquad(v\notin S). \label{move}
+\end{align}
+For \eqref{add} subtract $V_H(S',x)$ from $U_H(S')$.
+For \eqref{move} subtract the contribution with $x$ coloured 1 from
+the unnormalised difference on $S'$. This contribution equals
+$U_J(T)-qV_J(T,v)$. By \eqref{root} the coefficient after normalisation
+is $\lambda^{l-k-m}/q=\lambda^{-i}/w$.
+
+\section{Majorants}
+
+Assume $|w|\ge W=8.60905$. Write
+\[
+ a=1+1/W,\quad B=3a/2,\quad
+ e_0=0,\quad e_1=1/W,\quad e_2=2a/W,\quad
+ e_k=(3a^2/W)B^{k-3}\quad(k\ge3).
+\]
+Thus $|\lambda^{-1}|\le a$, $e_k$ is increasing and
+$a e_{k-1}=2e_k/3$ for $k\ge3$, including $k=3$. Put
+\[
+ X=e_1+e_2,\qquad M=W-X,\qquad
+ Y=\frac{(1+a+B)e_3}{M},\qquad \eta=\frac{11}{12}.
+\]
+The following strict inequalities will suffice:
+\begin{equation}\label{numbers}
+ M>8.233,\quad Y<0.200,\quad
+ 3B^2<W-Y,\quad
+ \eta\,3B^2<M,\quad \frac23\,3B^2<\frac34 M .
+\end{equation}
+The closest comparison in \eqref{numbers} has the exact margin
+\[
+ W-Y-3B^2=\frac{450685274416121}{78373543043314820000}>0.
+\]
+Indeed, with $a=(W+1)/W$ one obtains
+\[
+ M=\frac{W^3-3W-2}{W^2},\qquad
+ Y=\frac{3(7W+5)(W+1)^2}{2W^2(W^3-3W-2)}.
+\]
+Substitution of $W=172181/20000$ gives
+$Y=783160200000000/3918677152165741<0.200$.
+For the remaining comparisons one may use
+\[
+ 1.116<a<1.11616,\quad B<1.67424,\quad X<0.376,\quad
+ e_3<0.43413,\quad e_4<0.727,\quad e_5<1.217 .
+\]
+In particular $3B^2<8.410$, so both inequalities involving $M$
+on the right of \eqref{numbers} follow directly.
+For comparison, taking $W=8.61$ and recomputing the parameters
+would give $W-Y-3B^2=9811111/8166886350$.
+
+Call $S$ admissible if all its vertices have degree at most three in
+the current graph. We prove simultaneously for every $H$ of maximum
+degree at most four that $P_H(q)\ne0$ and, for admissible $S$ of size $k$,
+\begin{align}
+ |A_H(S)-1|&\le W^{-1}\sum_{j=0}^{k-1} e_j, \label{basicA}\\
+ |D_H(S,v)|&\le e_k\qquad(v\notin S),\label{basicD}\\
+ |D_H(S,v)|&\le \eta e_k\qquad(v\notin S,\ k\ge4,\
+                 H[S]\text{ contains an edge}),\label{edge}\\
+ |A_H(S)-1|&\le Y/W\qquad(k\le3,\ S\text{ independent}).\label{ind}
+\end{align}
+There is no extra degree restriction on $v$.
+
+\section{Proof by induction}
+
+Induct on $|V(H)|$, starting with the empty graph. For nonempty $H$
+delete any vertex $x$. Its neighbourhood is admissible in $J$ and
+has at most four vertices. By \eqref{basicA} in $J$,
+$W|A_J(N)|\ge W-X-e_3>0$. Thus \eqref{root} proves nonvanishing
+before any normalised count on $H$ is used.
+
+Within $H$ induct on $k$ to prove \eqref{basicA}--\eqref{edge}.
+The empty set is immediate, and \eqref{add} gives \eqref{basicA}
+from \eqref{basicD} at size $k-1$. We will prove \eqref{ind} on $H$
+last, using only smaller graphs for the deletion terms.
+
+Take $k\ge1$, $x\in S$ and $v\notin S$. Now $m\le3$.
+Both $N$ and $T$ are admissible in $J$, since every neighbour of
+$x$ has lost one edge. The order induction applies even if $l>k$.
+By \eqref{basicA}, $W|A_J(N)|\ge M$. Denote the modulus of the
+second term in \eqref{move} by $R$. We will show
+\begin{align}
+ R&\le a^{k-1}/W &&(k=1,2),\label{small}\\
+ R&\le e_k/3 &&(k\ge3),\label{large}\\
+ R&\le (3/4)e_k/3 &&(k\ge4,\ i\ge1).\label{save}
+\end{align}
+
+\subsection*{When the observation vertex enters the forbidden set}
+
+If $v\in T$, then $D_J(T,v)=A_J(T)$. Instead of bounding the
+numerator and denominator separately, start at $N$ and add the
+$h=k-1-i$ remaining vertices one at a time. By \eqref{add} and
+\eqref{basicD} in $J$, using $m\le3$,
+\[
+ \left|\frac{A_J(T)}{A_J(N)}-1\right|
+ \le\frac{\sum_{j=0}^{h-1}e_{m+j}}{|w|\,|A_J(N)|}
+ \le\frac{1}{M}\sum_{j=0}^{h-1} e_{3+j}.
+\]
+Thus $R\le a^i F_h/W$, where
+\[
+ F_h=1+\frac{1}{M}\sum_{j=0}^{h-1}e_{3+j}
+     =1+\frac{e_3}{M(B-1)}(B^h-1).
+\]
+In particular $F_0=1$, and $F_h\le a^h$ for $h=1,2,3$.
+Indeed the three upper bounds from the displayed constants are
+$1.053,1.142,1.289$, respectively, while $a>1.116$.
+Also $F_{h+1}\le BF_h$ for all $h$, since $e_3<M(B-1)$.
+
+For $k\le3$ this gives $R\le a^{k-1}/W$, which at $k=3$ equals
+$e_3/3$. For $k\ge4$, use $i\le3$ and start at $h=3-i$ to get
+\[
+ R\le\frac{a^3 B^{k-4}}{W}=\frac23\,\frac{e_k}{3}.
+\]
+This proves even the saving in \eqref{save} whenever it is needed.
+
+\subsection*{When the observation vertex stays outside}
+
+If $v\notin T$, we have $R\le a^i e_l/M$ by \eqref{basicD}.
+For $k=1$ this gives $R\le e_3/M<1/W$. For $k=2$ it gives
+$R\le\max(e_4,ae_3)/M<a/W$. Suppose now $k\ge3$.
+If $m<3$ or $i\ge1$, then
+\[
+ a^i e_l\le \tfrac23 e_{k+2}.
+\]
+Indeed $l+i\le k+2$ and $e_{j+1}\ge Be_j$ for all $j\ge0$.
+An overlap costs a factor $a/B=2/3$, and a missing neighbour
+costs a factor $1/B<2/3$. Since $e_{k+2}=B^2e_k$,
+\eqref{numbers} gives $R\le(3/4)e_k/3$.
+
+Only $m=3$, $i=0$ remains. Here $l=k+2\ge5$.
+If $N$ is independent, \eqref{ind} on $J$ gives
+\[
+ R\le\frac{e_{k+2}}{W-Y}<e_k/3 .
+\]
+Otherwise $T$ contains an edge of $J[N]$. Now \eqref{edge} on the
+smaller graph gives
+\[
+ R\le\frac{\eta e_{k+2}}{M}<e_k/3 .
+\]
+Both comparisons use \eqref{numbers}. This proves
+\eqref{small}--\eqref{save} in every case.
+
+\subsection*{Closing the induction}
+
+The first term in \eqref{move} has modulus at most $a e_{k-1}$.
+Adding \eqref{small} gives $e_1$ and $e_2$ at the first two steps.
+For $k\ge3$, adding \eqref{large} gives $e_k$.
+If $k\ge4$ and $H[S]$ contains an edge, choose $x$ to be an endpoint
+of that edge. Then $i\ge1$, so \eqref{save} gives the stronger bound
+$(2/3+1/4)e_k=\eta e_k$. This proves \eqref{edge}.
+
+It remains to establish \eqref{ind}. For an admissible independent
+set $S$ of size one or two and $v\notin S$ with no neighbour in $S$,
+we always have $i=0$ and $v\notin T$. The crude denominator $M$
+and \eqref{move} therefore give, successively,
+\[
+ |D_H(S,v)|\le
+ \begin{cases}
+ e_3/M & (|S|=1),\\
+ (ae_3+e_4)/M & (|S|=2).
+ \end{cases}
+\]
+Build any admissible independent set of at most three vertices
+using \eqref{add}. The first addition costs zero and the next two
+have the preceding bounds divided by $W$. Their sum is at most
+$(1+a+B)e_3/(MW)=Y/W$. This proves \eqref{ind} and completes
+the order induction. Finally $|q|\le1+|q-1|$ gives the stated
+radius about zero. \hfill$\square$
+
+\paragraph{Scope and disclosure.}
+The proof requires no sampling of graphs or phase intervals.
+The accompanying rational-arithmetic checks are optional.
+The result concerns the upper bound at degree four. It does not
+identify the sharp radius or settle the general conjecture.
+The manuscript and calculations were developed with OpenAI Codex
+(GPT-6) and await independent review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{S} A. D. Sokal,
+\href{https://arxiv.org/abs/cond-mat/9904146}{Bounds on the complex
+zeros of (di)chromatic polynomials and Potts-model partition functions},
+Combin. Probab. Comput. 10 (2001), 41--77.
+\bibitem{C} T. Correia,
+\href{https://doi.org/10.5281/zenodo.25403100}{Chromatic and
+antiferromagnetic Potts zeros below $3.67(\Delta-1)$ and below
+$5.94$ for subcubic graphs}, version 2.0, Zenodo (2026).
+\bibitem{PC} Physics Commons,
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-6410}{PC-6410,
+Sharp degree bound for the modulus of complex chromatic roots}.
+\end{thebibliography}
+\end{document}

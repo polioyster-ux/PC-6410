@@ -1,0 +1,16 @@
+W = 861/100 M = 610447381/74132100 Y = 32635000/163337727
+k 1 branches 11 max relative load 1
+k 2 branches 21 max relative load 1
+k 3 branches 29 max relative load 1
+k 4 branches 33 max relative load 412091226619/412110848841
+Smallest strictly positive relative gap and case (Fraction(19622222, 412110848841), 3, 3, 0, False, 'miss')
+Denominator gap 9811111/8166886350 ~ 0.0012013282148832646
+W = 172181/20000 M = 4881911822605741/592925935220000 Y = 783160200000000/3918677152165741
+k 1 branches 11 max relative load 1
+k 2 branches 21 max relative load 1
+k 3 branches 29 max relative load 1
+k 4 branches 33 max relative load 1977175189525873937242/1977175640211148353363
+Smallest strictly positive relative gap and case (Fraction(450685274416121, 1977175640211148353363), 3, 3, 0, False, 'miss')
+Denominator gap 450685274416121/78373543043314820000 ~ 5.750477226313989e-06
+Exact enclosure of crossover: 757259644419586477/87960930222080000 378629822209793239/43980465111040000
+Approximation 8.609045430825818

@@ -1,0 +1,6 @@
+2 2 graphs, all x, S, v and 4 values PASS
+3 8 graphs, all x, S, v and 5 values PASS
+4 64 graphs, all x, S, v and 6 values PASS
+5 1024 graphs, all x, S, v and 7 values PASS
+order 7, edge within N: False PASS
+order 7, edge within N: True PASS
